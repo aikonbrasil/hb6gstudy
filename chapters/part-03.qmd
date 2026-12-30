@@ -1,0 +1,76 @@
+# Part III: New 6G Paradigms in RAN1 {.unnumbered}
+
+## Chapter 7: Native AI/ML for the Air Interface {.unnumbered}
+
+**Learning Goals:**
+
+- Identify where AI/ML provides defensible physical-layer gains in RAN1 (e.g., CSI compression, beam prediction, positioning).
+- Frame standardization requirements for lifecycle management, generalization, and interoperability.
+
+**Core Sections:**
+
+1. AI/ML use cases studied in Release 20 and comparison against non-AI baselines.
+2. Interoperability models: single-sided vs. two-sided (UE–aNB) model collaboration and signaling.
+3. Monitoring, fallback mechanisms, reproducibility, and energy consumption of inference.
+
+**Key Trade-offs:**
+
+- *Model accuracy vs. cross-vendor interoperability:* vendor-proprietary models perform best on tuned channels but resist standardized validation and two-sided training/inference.
+- *AI performance gain vs. compute energy:* shaving off feedback bits or pilot overhead only wins overall if inference power stays well below the RF/baseband energy saved.
+
+## Chapter 8: Integrated Sensing and Communication (ISAC) {.unnumbered}
+
+**Learning Goals:**
+
+- Formulate how a 6G base station (`aNB`) and UE can jointly perform communication and radar-like sensing.
+- Understand mono-static, bi-static, and multi-static sensing geometries within 3GPP's RAN architecture.
+
+**Core Sections:**
+
+1. IMT-2030 sensing KPIs (range/velocity/angle accuracy, detection probability, latency).
+2. Sharing radio resources, waveforms, and reference signals between sensing and data.
+3. Architecture hooks: new sensing interfaces between `aNB` and core network, plus distributed TRP/RU coordination.
+
+**Key Trade-offs:**
+
+- *Sensing resolution vs. communication throughput:* dedicating wider bandwidth, higher pilot density, or clean quiet periods sharpens sensing estimates at the expense of user payload capacity.
+- *Coverage density vs. privacy and interference:* dense multi-TRP deployments improve positioning and sensing geometry, yet heighten inter-cell interference and data-governance concerns.
+
+## Chapter 9: Ubiquitous Connectivity, TN–NTN Convergence & Sustainability {.unnumbered}
+
+**Learning Goals:**
+
+- Understand how terrestrial and non-terrestrial networks share PHY building blocks for seamless service continuity.
+- Connect RAN1 physical-layer design choices directly to sustainability, resilience, and graceful degradation.
+
+**Core Sections:**
+
+1. Converged TN–NTN physical-layer considerations (Doppler, propagation delay, link-budget asymmetry).
+2. Energy-saving mechanisms in time, frequency, spatial, and power domains for both network and UE.
+3. Resilience under overload, disaster recovery, and security/PQC handoffs to upper layers.
+
+**Key Trade-offs:**
+
+- *Unified PHY design vs. link-specific optimization:* reusing one air interface across satellites and macro cells reduces modem cost, but large delays and Doppler shifts penalize purely terrestrial assumptions.
+- *Aggressive sleep modes vs. latency/resilience:* deep hardware shutdowns deliver major energy savings, yet slow wake-up times complicate bursty traffic and emergency readiness.
+
+---
+
+# Part IV: Synthesis & Tracking the Road to Release 21 {.unnumbered}
+
+## Chapter 10: From Release 20 Studies to Release 21 Work Items {.unnumbered}
+
+**Learning Goals:**
+
+- Translate `TR 38.760-1` study conclusions into concrete Release 21 Work Item Descriptions (WIDs).
+- Build a repeatable workflow for tracking future RAN1 meetings, moderator summaries, and cross-WG dependencies.
+
+**Core Sections:**
+
+1. Anatomy of a study-to-normative decision: what survives, what is deferred to Rel-22+, and what is dropped.
+2. Cross-WG boundary map: RAN1 handoffs to RAN2 (protocols/RRC), RAN3 (architecture/O-RAN LLS alignment), and RAN4 (RF requirements).
+3. Reader's checklist for auditing future RAN1 contributions and IMT-2030 submission milestones toward 2030.
+
+**Key Trade-offs:**
+
+- *Time-to-market vs. technical completeness:* freezing a lean Release 21 core by 2030 ensures timely commercial deployment, while leaving complex options (e.g., advanced full duplex or multi-static ISAC) for later releases.

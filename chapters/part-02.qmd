@@ -1,0 +1,73 @@
+# Part II: Core Physical-Layer Air Interface Design {.unnumbered}
+
+## Chapter 3: Spectrum, Bandwidths & Channel Modeling {.unnumbered}
+
+**Learning Goals:**
+
+- Understand how low-, mid-, and high-band spectrum targets shape 6G RAN1 channel bandwidth and propagation assumptions.
+- Evaluate the implications of reusing existing 5G macro site grids on new mid-band allocations.
+
+**Core Sections:**
+
+1. Spectrum tiers from sub-1 GHz to above 100 GHz and the role of mid-band expansion.
+2. Minimum and maximum channel bandwidths evaluated in `TR 38.760-1`.
+3. Multi-RAT coexistence, site-grid reuse, and channel-model extensions for sensing and large arrays.
+
+**Key Trade-offs:**
+
+- *Wide contiguous carriers vs. RF front-end complexity:* higher maximum bandwidths simplify scheduling and peak rates but tighten PA efficiency, ADC/DAC power, and UE thermal envelopes.
+- *Site-grid reuse vs. densification:* maintaining 5G macro spacing lowers operator CapEx but shifts pressure onto massive MIMO gain and uplink coverage.
+
+## Chapter 4: Waveform, Numerology, Frame Structure & Synchronization {.unnumbered}
+
+**Learning Goals:**
+
+- Compare 5G-derived OFDM baselines against proposed 6G waveform and modulation enhancements.
+- Analyze frame structure, subcarrier spacing (numerology), and synchronization signal periodicities under lean-carrier goals.
+
+**Core Sections:**
+
+1. Interim RAN1 assessments on waveform, modulation, and multiple access beyond 5G.
+2. Frame structure, slot lengths, and forward-compatible resource allocation.
+3. Basic synchronization signal structure, discovery periodicity, and lean always-on signaling.
+
+**Key Trade-offs:**
+
+- *PAPR/coverage vs. MIMO/equalization simplicity:* single-carrier/low-PAPR options aid power-limited uplink and PA efficiency, while OFDM-family waveforms keep wideband equalization and multi-antenna processing simple.
+- *Fast initial access vs. network energy saving:* shorter synchronization periodicities reduce access latency and mobility delay, while sparser periodicities let base stations sleep longer.
+
+## Chapter 5: Channel Coding, Control Signaling & Duplexing {.unnumbered}
+
+**Learning Goals:**
+
+- Assess channel coding enhancements beyond 5G LDPC/Polar baselines for ultra-low latency, high throughput, and lower decoder power.
+- Evaluate duplexing schemes (TDD, FDD, sub-band/in-band full duplex) for uplink-downlink balance and latency.
+
+**Core Sections:**
+
+1. Channel coding candidates: decoding complexity, block-length scaling, and energy per decoded bit.
+2. Control-channel simplification: reducing configuration options, DCI overhead, and UE capability signaling.
+3. Duplexing evolution: dynamic/sub-band TDD and in-band full-duplex interference challenges.
+
+**Key Trade-offs:**
+
+- *Coding gain vs. silicon area and power:* stronger error correction improves link margins by tenths of a dB, but area/latency/energy costs dominate at tens of Gbit/s.
+- *Full-duplex spectral reuse vs. self-interference cancellation:* doubling theoretical resource utilization versus severe RF/digital isolation costs and cross-link interference management.
+
+## Chapter 6: Multi-Antenna Systems & Massive MIMO Evolution {.unnumbered}
+
+**Learning Goals:**
+
+- Analyze advanced antenna array architectures, beam management, and CSI acquisition at scale.
+- Quantify reference-signal overhead (SRS, CSI-RS) as antenna counts and bandwidths grow.
+
+**Core Sections:**
+
+1. Scaling MIMO from 5G-Advanced to 6G (distributed/multi-TRP, larger arrays, and near-field considerations).
+2. CSI feedback, reciprocity-based vs. codebook-based operation, and beam-management overhead.
+3. Multi-user MIMO scheduling robustness under mobility and imperfect channel state.
+
+**Key Trade-offs:**
+
+- *Array gain vs. pilot/feedback overhead:* more spatial streams and TRPs lift capacity, yet SRS/CSI-RS overhead eats into net payload efficiency and raises UE power drain.
+- *Centralized vs. distributed processing:* coherent joint transmission across RUs maximizes throughput and sensing accuracy, while fronthaul (low-layer split) bandwidth and synchronization tolerances tighten.

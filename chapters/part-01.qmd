@@ -1,0 +1,38 @@
+# Part I: Framing, Requirements & Reading the Study {.unnumbered}
+
+## Chapter 1: The 3GPP 6G Study Compass {.unnumbered}
+
+**Learning Goals:**
+
+- Navigate the 3GPP Release 20 study structure (`FS_6G_Radio`, `TR 38.914`, and `TR 38.760-1`) versus normative Release 21 Work Items.
+- Distinguish ITU-R M.2160 research targets from 3GPP's minimum technical performance requirements (TPRs).
+- Read working-draft TRs accurately (version numbering, `FFS` items, editor's notes, and interim agreements).
+
+**Core Sections:**
+
+1. From IMT-2020 to IMT-2030: the six new capabilities alongside the nine evolved ones.
+2. Release 20 timeline and milestones (completing `TR 38.914` in June 2026 and advancing `TR 38.760-x` into 2027).
+3. How to parse 3GPP document status, CR categories, and TDoc debates.
+
+**Key Trade-offs:**
+
+- *Study-phase breadth vs. Release 21 normative focus:* documenting ambitious candidates versus pruning options early to avoid spec bloat and excessive device capability reporting.
+- *Clean-slate aspiration vs. baseline continuity:* justifying every departure from 5G-Advanced with measurable TCO, power, or spectral-efficiency gains.
+
+## Chapter 2: Scenarios, KPIs & Evaluation Baselines {.unnumbered}
+
+**Learning Goals:**
+
+- Map `TR 22.870` service requirements to `TR 38.914` deployment scenarios and quantitative KPIs.
+- Set up apples-to-apples baseline comparisons (peak vs. 5th-percentile user throughput, area traffic capacity, and energy efficiency).
+
+**Core Sections:**
+
+1. Representative deployment scenarios (indoor hotspot, urban macro, rural/coverage-limited, and NTN-adjacent).
+2. Minimum performance requirements in `TR 38.914` (e.g., 36 Gbit/s peak rate derived from 60 bit/s/Hz across 600 MHz vs. IMT-2030's 50–200 Gbit/s examples).
+3. Cross-cutting KPIs: network/device power reduction, cost savings, and system simplification from day one.
+
+**Key Trade-offs:**
+
+- *Peak spectral efficiency vs. cell-edge (5th-percentile) coverage:* aggressive bandwidth/MIMO assumptions inflate peak numbers while uplink-limited budgets dictate real-world site density.
+- *Simulation tractability vs. deployment realism:* standardized calibration assumptions versus capturing real hardware impairments and traffic burstiness.

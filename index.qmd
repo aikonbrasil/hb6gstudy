@@ -1,0 +1,13 @@
+## Abstract {.unnumbered}
+
+This book outline structures a 10-chapter technical handbook anchored in *why* physical-layer options are being traded off in 3GPP Release 20's RAN1 6G study (`FS_6G_Radio`, documented in the working drafts of `TR 38.760-1` and framed by `TR 38.914` and ITU-R M.2160). By focusing on design rationale, evaluation methodology, and engineering trade-offs rather than treating draft text as frozen specifications, the book remains durable as the study transitions into Release 21 normative work.
+
+---
+
+
+# Preface {.unnumbered}
+
+This is a Quarto book.
+
+To learn more about Quarto books visit <https://quarto.org/docs/books>.
+
