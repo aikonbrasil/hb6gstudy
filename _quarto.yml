@@ -6,6 +6,7 @@ bibliography: references.bib
 
 book:
   title: "3GPP RAN1 6G Study: Design & Trade-off Handbook"
+  site-url: https://aikonbrasil.github.io/hb6gstudy/
   subtitle: "Tracking 3GPP Rel-20 / Rel-21"
   author: "Dick Carrillo Melgarejo"
   date: today
