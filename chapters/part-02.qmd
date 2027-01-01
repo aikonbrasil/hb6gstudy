@@ -54,6 +54,44 @@
 - *Coding gain vs. silicon area and power:* stronger error correction improves link margins by tenths of a dB, but area/latency/energy costs dominate at tens of Gbit/s.
 - *Full-duplex spectral reuse vs. self-interference cancellation:* doubling theoretical resource utilization versus severe RF/digital isolation costs and cross-link interference management.
 
+### Channel coding candidates
+TBD
+
+### Control-channel simplification
+TBD
+
+### Duplexing evolution
+In Subband Full Duplex (SBFD)—where downlink (DL) and uplink (UL) share a TDD carrier concurrently across frequency subbands—the core engineering game is trading better uplink coverage, latency, and TDD flexibility against interference management, RF hardware cost, and usable bandwidth efficiency.
+
+
+| Dimension | What Improves | The Trade-off / Cost |
+| --- | --- | --- |
+| **Self-Interference (SI) & ACI** | Frequency separation reduces raw SI compared with co-channel full duplex | Guard bands/filters eat usable PRBs; **Adjacent Channel Interference (ACI)**, transmitter noise leakage, and PA linearity/desense still limit UL SNR |
+| **Cross-Link Interference (CLI)** | Concurrent UL/DL unlocks faster HARQ/latency and better UL coverage | **gNB-to-gNB** (DL TX into neighbor UL RX) and **UE-to-UE** (UL TX into nearby DL RX) interference create severe cell-edge asymmetry |
+| **TDD Coexistence & Frame Alignment** | Preserves legacy TDD frames while adding UL opportunities | Neighboring non-SBFD cells with mismatched DL/UL patterns turn CLI into a hard deployment blocker |
+| **RF / Front-End Complexity** | Avoids full co-channel analog/digital SI cancellers in many designs | Tighter duplexer/filter specs, dynamic range/ADC headroom, and power-control limits raise UE/RU cost and power draw |
+| **Spectral Efficiency & Scheduling** | Higher UL throughput and coverage-limited link budget | Subband partitioning fragments scheduling, restricts contiguous allocations, and complicates MIMO/beamforming reciprocity |
+
+**Practical Takeaways**
+
+Self-interference vs. guard overhead: Widening guard bands or tightening filtering eases receiver saturation, but shrinks net payload bandwidth—especially on narrower carriers.
+
+CLI is often the real bottleneck: Even with strong gNB-side isolation, UE-to-UE interference in dense urban layouts can dominate unless mitigated via power control, directional beams, scheduling/blanking, or coordinated duplex patterns.
+
+Deployment sensitivity: SBFD shines most where uplink coverage is the bottleneck and neighboring cells can coordinate; it is hardest to justify in uncoordinated, ultra-dense deployments with tight carrier bandwidths.
+
+**Delta of SBFD Evolution Across 5G Releases and 6G Studies**
+
+In the following table there is a comparison of the SBFD evolution from Release 18 (study item) to Release 19 (work item/specs) and into current 6G studies (Release 20+). The table highlights the maturity, deployment scope, carrier design, interference handling, and strategic goals of SBFD across these phases.
+
+| Dimension | SBFD in Release 18 (Study Item) | SBFD in Release 19 (Work Item / Specs) | SBFD in Current 6G Studies (Rel-20+) |
+| :--- | :--- | :--- | :--- |
+| **Maturity & Core Docs** | **Study-only** (`TR 38.858`); no normative specs | **First normative release** — standardized across `TS 38.300` (overall), `TS 38.104` (BS RF), `TS 38.212` / `213` / `214` (PHY), `TS 38.321` (MAC), and `TS 38.331` (RRC) | **Exploratory 6G study** under `FS_6G_Radio` (`TR 38.760-1`), setting up Rel-21 normative work |
+| **Where Full Duplex Happens** | **gNB-side only**; UE remains half-duplex | **gNB-side only**; UE remains half-duplex (aware of SBFD subbands) | Explores **both gNB- and UE-side SBFD**, plus **in-band full duplex (IBFD)** where DL and UL overlap in both time and frequency |
+| **Carrier & Subband Design** | Feasibility of non-overlapping UL/DL subbands inside legacy TDD carriers | **Concrete backward-compatible rules**: semi-static SBFD time/frequency patterns on DL/flexible symbols, SBFD-specific UCI resource counting (`TS 38.212`), and guard-band/BS RF requirements (`TS 38.104`) | **Forward-compatible, clean-slate frames** with dynamic/flexible subband partitioning across wider mid-band and high-band carriers |
+| **Interference & CLI Handling** | Evaluated baseline self-interference (SI), ACI, and macro gNB-to-gNB / UE-to-UE CLI via simulation | **Normative measurements & reporting** (e.g., SBFD-aware CLI/UEIRI handling and power/scheduling adjustments) to coexist with legacy Rel-15–18 UEs | **Native interference suppression**: advanced RF/digital SI cancellation, multi-TRP/beamforming coordination, and AI/ML-assisted CLI management |
+| **Strategic Goal** | Prove *whether* SBFD is viable for UL coverage, latency, and capacity | Make SBFD *deployable* on existing 5G NR TDD networks without breaking legacy devices | Co-design duplexing with **6G paradigms** like ISAC (sensing), AI-native air interfaces, and network energy saving |
+
 ## Chapter 6: Multi-Antenna Systems & Massive MIMO Evolution {.unnumbered}
 
 **Learning Goals:**
